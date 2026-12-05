@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>He and She – Pronouns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, a picture book for a 6-year-old
+   IDEA: a sunny playground where He (blue) and She (pink) live
+   PICTURE: two big drawn kids, balloons, clouds
+   COLOUR and TYPE: sky ground, boy blue, girl pink, sun yellow; Baloo Bhaijaan 2, Andika for writing
+   LAYOUT: top bar, one big card per screen, huge touch targets for iPad */
+:root{color-scheme:light dark;--bg:light-dark(#dff3ff,#0f2238);--card:light-dark(#ffffff,#18324f);--ink:light-dark(#1d2b4a,#eef5ff);--mut:light-dark(#5a6b8c,#a9bdd8);--line:light-dark(#cfe0f2,#2c4a6e);--boy:#2f7bff;--girl:#ff4f9a;--sun:#ffc531;--ok:#1fbf5f;--bad:#ff5a5f;--soft:light-dark(#f2f8ff,#21406a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;min-height:100vh}
+.ar{direction:rtl;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:56px;padding:8px 24px;border-radius:20px;font-size:22px;font-weight:800;border:0;background:var(--sun);color:#2b2100;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.blue{background:var(--boy);color:#fff}.btn.pink{background:var(--girl);color:#fff}.btn.ghost{background:var(--card);color:var(--ink)}.btn.green{background:var(--ok);color:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:4px solid var(--boy);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:none;opacity:1}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes bounce{0%,100%{transform:none}40%{transform:translateY(-14px) scale(1.06)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.eye{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.shake{animation:shake .45s}.bounce{animation:bounce .6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;width:160px;height:50px;background:light-dark(#fff,#24456e);border-radius:50px;opacity:.85;animation:drift 60s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:70px;height:70px;left:24px;top:-34px}.cloud::after{width:52px;height:52px;left:80px;top:-22px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.hill{position:absolute;bottom:-120px;width:70vw;height:240px;border-radius:50%;background:light-dark(#9be37a,#1d5a3a)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);padding-top:max(10px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px)}
+.ib{width:54px;height:54px;border-radius:18px;border:0;background:var(--card);box-shadow:0 4px 0 rgba(0,0,0,.12);display:grid;place-items:center}
+.ib svg{width:30px;height:30px}
+.bar h1{flex:1;margin:0;font-size:24px;line-height:1.1;font-weight:800}
+.stars{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:18px;padding:6px 14px;font-size:24px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.stars svg{width:28px;height:28px}
+main{max-width:1060px;margin:0 auto;padding:8px max(3vw,12px) 60px}
+.screen{display:none}.screen.on{display:block;animation:pop .35s}
+.card{background:var(--card);border-radius:32px;padding:clamp(16px,3vw,32px);box-shadow:0 10px 0 rgba(0,0,0,.07)}
+.hd{text-align:center;margin:8px 0 18px}.hd h2{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05}.hd p{margin:4px 0 0;color:var(--mut);font-size:20px}
+</style>
+<div class="sky"><div class="cloud" style="top:12%;animation-delay:-10s"></div><div class="cloud" style="top:32%;animation-delay:-35s;animation-duration:80s"></div><div class="cloud" style="top:60%;animation-delay:-50s;animation-duration:70s"></div><div class="hill" style="left:-15vw"></div><div class="hill" style="right:-20vw;bottom:-140px;background:light-dark(#7dd36a,#174a30)"></div></div>
+
+<header class="bar">
+  <button class="ib" id="homeBtn" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="#ff7a59"/></svg></button>
+  <h1 id="barTitle">He &amp; She</h1>
+  <div class="stars"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffc531" stroke="#e0a200"/></svg><span id="starN">0</span></div>
+  <button class="ib" id="muteBtn" aria-label="Sound on or off"></button>
+</header>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.kids{display:flex;justify-content:center;gap:4px}
+.kids>div{width:min(42%,200px);animation:float 3s ease-in-out infinite}.kids>div:nth-child(2){animation-delay:-1.5s}
+.kids .lbl{display:block;text-align:center;font-size:36px;font-weight:800;line-height:1}
+.hero h2{font-size:clamp(40px,7vw,64px);line-height:1;margin:0}
+.hero h2 .b{color:var(--boy)}.hero h2 .g{color:var(--girl)}
+.nm{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.nm input{font:inherit;font-size:24px;font-weight:700;padding:8px 16px;border-radius:18px;border:3px solid var(--line);background:var(--soft);color:var(--ink);width:220px;-webkit-user-select:text;user-select:text}
+.sect{font-size:26px;margin:28px 4px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sect .ar{font-size:20px;color:var(--mut)}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.lv{border:0;border-radius:28px;padding:16px;text-align:start;color:#fff;display:flex;flex-direction:column;gap:4px;min-height:170px;box-shadow:0 7px 0 rgba(0,0,0,.18);transition:transform .15s;position:relative;overflow:hidden}
+.lv:active{transform:translateY(5px)}
+.lv svg{width:58px;height:58px}
+.lv b{font-size:26px;line-height:1.1}.lv .ar{font-size:18px;opacity:.95}
+.lv .badge{position:absolute;top:12px;inset-inline-end:14px;background:rgba(255,255,255,.3);border-radius:12px;padding:0 10px;font-weight:800}
+.lv.test{grid-column:1/-1;min-height:120px;flex-direction:row;align-items:center;gap:18px;background:linear-gradient(120deg,#ff7a59,#ff4f9a)}
+.lv.test svg{width:80px;height:80px}
+@media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center}.nm{justify-content:center}}
+</style>
+<section class="screen on" id="home">
+  <div class="card hero">
+    <div class="kids"><div id="hBoy"></div><div id="hGirl"></div></div>
+    <div>
+      <h2><span class="b">He</span> &amp; <span class="g">She</span></h2>
+      <p style="margin:6px 0 0;font-size:22px">Pronouns · Unit Two · First Grade</p>
+      <p class="ar" style="margin:4px 0 0;color:var(--mut)">تعلّم والعب ثم ادخل الاختبار!</p>
+      <div class="nm"><label for="nameIn" style="font-weight:800">My name:</label><input id="nameIn" value="Ibraheem" autocomplete="off"><button class="btn" id="helloBtn">Hello!</button></div>
+    </div>
+  </div>
+  <div class="sect"><span>Learn</span><span class="ar">تعلّم وتدرّب</span></div>
+  <div class="levels" id="lvLearn"></div>
+  <div class="sect"><span>Play</span><span class="ar">ألعاب</span></div>
+  <div class="levels" id="lvPlay"></div>
+  <div class="sect"><span>Test</span><span class="ar">الاختبار</span></div>
+  <div class="levels" id="lvTest"></div>
+
+</section>
+
+<!-- LEARN -->
+<style>
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.rule>div{border-radius:26px;padding:14px;color:#fff;display:flex;align-items:center;gap:12px}
+.rule .pp{width:90px;flex:none}
+.rule .ws{display:flex;gap:8px;flex-wrap:wrap}
+.rule .ws button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:14px;padding:4px 14px;font-size:28px;font-weight:800;min-height:50px}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.lc{border:4px solid var(--line);background:var(--card);border-radius:28px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lc .pp{width:120px;height:120px;position:relative}
+.lc .pp .toy{position:absolute;right:-30px;bottom:-4px;width:70px}
+.lc b{font-size:44px;line-height:1.1}
+.lc .s{font-size:21px}.lc .ar{color:var(--mut);font-size:18px}
+.tips{margin-top:18px;display:grid;gap:10px}
+.tip{background:#fff6d6;color:#5a4400;border-radius:20px;padding:12px 18px;font-size:20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tip big{font-family:Andika,sans-serif;font-size:30px;font-weight:700;direction:ltr}
+@media(max-width:600px){.rule{grid-template-columns:1fr}}
+</style>
+<section class="screen" id="learn">
+  <div class="hd"><h2>Meet He &amp; She</h2><p class="ar">اضغط على أي بطاقة لتسمعها</p></div>
+  <div class="rule">
+    <div style="background:var(--boy)"><div class="pp" id="rBoy"></div><div><div style="font-size:22px;font-weight:800">Boy · <span class="ar">ولد</span></div><div class="ws"><button data-s="He">He</button><button data-s="his">his</button><button data-s="He's">He's</button></div></div></div>
+    <div style="background:var(--girl)"><div class="pp" id="rGirl"></div><div><div style="font-size:22px;font-weight:800">Girl · <span class="ar">بنت</span></div><div class="ws"><button data-s="She">She</button><button data-s="her">her</button><button data-s="She's">She's</button></div></div></div>
+  </div>
+  <div class="lcards" id="lcards"></div>
+  <div class="tips">
+    <div class="tip"><span class="ar">نبدأ الجملة دائمًا بحرف كبير</span><big>He · She · His · How</big></div>
+    <div class="tip"><span class="ar">لا تنسَ الفاصلة العلوية ' ، وليس Hes</span><big>He's = He is</big></div>
+    <div class="tip"><span class="ar">السؤال ينتهي بـ ? والجملة تنتهي بنقطة .</span><big>How old is she?</big></div>
+  </div>
+  <p style="text-align:center;margin-top:20px"><button class="btn green" data-go="choose">Let's practice →</button></p>
+</section>
+
+<!-- QUESTION CARD (shared by practice and test) -->
+<style>
+.prog{height:18px;background:var(--line);border-radius:10px;overflow:hidden;margin:0 0 16px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),#ff7a59);border-radius:10px;transition:width .4s}
+.q{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:center}
+.q .pic{position:relative;width:100%;max-width:200px;margin:0 auto}
+.q .pic .toy{position:absolute;right:-18px;bottom:0;width:44%}
+.q .tag{position:absolute;left:50%;top:-6px;transform:translateX(-50%);background:var(--sun);color:#2b2100;border-radius:12px;padding:0 12px;font-size:22px}
+.sent{font-family:Andika,sans-serif;font-size:clamp(30px,4.6vw,44px);line-height:1.3;font-weight:700;margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sent .hear{width:52px;height:52px;border-radius:50%;border:0;background:var(--soft);display:inline-grid;place-items:center;flex:none}
+.sent .hear svg{width:28px}
+.blank{display:inline-block;min-width:110px;border-bottom:5px dashed var(--mut);text-align:center;padding:0 6px;color:var(--mut)}
+.blank.fill{border-bottom-color:var(--ok);color:var(--ok);animation:bounce .5s}
+.qins{color:var(--mut);margin:0 0 12px;font-size:20px}
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.opt{flex:1 1 180px;min-height:84px;border-radius:26px;border:5px solid var(--line);background:var(--soft);font-family:Andika,sans-serif;font-size:34px;font-weight:700;padding:6px 14px;transition:transform .1s}
+.opt:active{transform:scale(.96)}
+.opt.ok{border-color:var(--ok);background:#d9ffe6;color:#0d6b33;border-radius:50%/40%;box-shadow:0 0 0 6px rgba(31,191,95,.25)}
+.opt.no{border-color:var(--bad);background:#ffe3e3;color:#9b1c1f;opacity:.7}
+.qtip{margin-top:12px;min-height:34px;font-size:22px;color:#b3261e;text-align:center}
+.zone{min-height:92px;border:4px dashed var(--line);border-radius:24px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tile{min-width:72px;min-height:68px;padding:4px 18px;border-radius:20px;border:0;font-family:Andika,sans-serif;font-size:32px;font-weight:700;background:#fff3c4;color:#4a3800;box-shadow:0 5px 0 #e9c85a;transition:transform .12s}
+.tile.in{background:#dcecff;color:#123a7a;box-shadow:0 5px 0 #9cc0f5}
+.tile:active{transform:translateY(4px);box-shadow:none}
+.tile.used{visibility:hidden}
+.nextrow{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+@media(max-width:600px){.q{grid-template-columns:1fr}.q .pic{max-width:150px}}
+</style>
+<section class="screen" id="quiz">
+  <div class="hd"><h2 id="qTitle">Circle the answer</h2><p class="ar" id="qSub">اختر الجواب الصحيح</p></div>
+  <div class="card">
+    <div class="prog"><i id="qProg"></i></div>
+    <div id="qBox"></div>
+    <div class="qtip ar" id="qTip"></div>
+    <div class="nextrow" id="qNext"></div>
+  </div>
+</section>
+
+<!-- WRITE -->
+<style>
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.chip{min-height:50px;padding:2px 18px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-family:Andika,sans-serif;font-size:24px;font-weight:700}
+.chip.on{background:var(--boy);border-color:var(--boy);color:#fff}
+.padwrap{position:relative;background:#fff;border-radius:26px;border:4px solid var(--line);overflow:hidden}
+#wCv{display:block;width:100%;height:clamp(220px,34vh,320px);touch-action:none}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:14px}
+.dot{width:46px;height:46px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px var(--line)}
+.dot.on{box-shadow:0 0 0 4px var(--ink)}
+.seg{display:inline-flex;background:var(--soft);border-radius:18px;padding:4px}
+.seg button{border:0;background:none;border-radius:14px;min-height:48px;padding:0 18px;font-size:20px;font-weight:800}
+.seg button.on{background:var(--sun);color:#2b2100}
+.wres{text-align:center;min-height:64px;margin-top:10px;font-size:26px;font-weight:800}
+.wres .bigst{display:inline-flex;gap:4px}.wres .bigst svg{width:46px;height:46px}
+</style>
+<section class="screen" id="write">
+  <div class="hd"><h2>Write with your pencil</h2><p class="ar">اكتب فوق الكلمة بالقلم أو بإصبعك، ثم اكتبها وحدك</p></div>
+  <div class="card">
+    <div class="chips" id="wChips"></div>
+    <div class="tools" style="margin:0 0 12px"><div class="seg"><button data-m="trace" class="on">Trace · <span class="ar">شفّ</span></button><button data-m="alone">Alone · <span class="ar">وحدي</span></button></div><button class="btn ghost" id="wHear">Listen</button></div>
+    <div class="padwrap"><canvas id="wCv"></canvas></div>
+    <div class="tools"><div id="wDots" style="display:flex;gap:10px"></div><button class="btn ghost" id="wUndo">Undo</button><button class="btn ghost" id="wClear">Clear</button><button class="btn green" id="wCheck">Check ✓</button></div>
+    <div class="wres" id="wRes"></div>
+  </div>
+</section>
+
+<!-- FRIEND -->
+<style>
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+#fCv{display:block;width:100%;height:340px;background:#fff;border-radius:24px;border:4px solid var(--line);touch-action:none}
+.fl{font-family:Andika,sans-serif;font-size:28px;font-weight:700;margin:12px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl .n{color:var(--mut)}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.mini button{min-height:52px;min-width:64px;border-radius:16px;border:3px solid var(--line);background:var(--soft);font-family:Andika,sans-serif;font-size:24px;font-weight:700;padding:0 12px}
+.mini button.on{background:var(--sun);border-color:#e0a200;color:#2b2100}
+.mini button svg{width:44px;height:34px;display:block}
+#fName{font:inherit;font-family:Andika,sans-serif;font-size:26px;width:180px;padding:4px 12px;border-radius:14px;border:3px solid var(--line);background:var(--soft);color:var(--ink);-webkit-user-select:text;user-select:text}
+@media(max-width:760px){.fr{grid-template-columns:1fr}}
+</style>
+<section class="screen" id="friend">
+  <div class="hd"><h2>Draw your friend</h2><p class="ar">ارسم صديقك أو صديقتك ثم أكمل الجمل</p></div>
+  <div class="card fr">
+    <div>
+      <canvas id="fCv"></canvas>
+      <div class="tools"><div id="fDots" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"></div><button class="btn ghost" id="fUndo">Undo</button><button class="btn ghost" id="fClear">Clear</button></div>
+    </div>
+    <div>
+      <div class="fl">My friend is a</div>
+      <div class="mini" id="fG"><button data-g="boy">boy</button><button data-g="girl">girl</button></div>
+      <div class="fl" style="margin-top:18px">This is my friend.</div>
+      <div class="fl"><span class="n">1.</span><span class="mini" id="f1"><button>His</button><button>Her</button></span> name's <input id="fName" placeholder="Jawad" autocomplete="off">.</div>
+      <div class="fl"><span class="n">2.</span><span class="mini" id="f2"><button>He's</button><button>She's</button></span></div>
+      <div class="mini" id="fAge"></div>
+      <div class="fl" style="margin-top:2px">years old.</div>
+      <div class="fl"><span class="n">3.</span><span class="mini" id="f3"><button>His</button><button>Her</button></span> favorite toy is</div>
+      <div class="mini" id="fToy"></div>
+      <div class="qtip ar" id="fTip"></div>
+      <div class="nextrow"><button class="btn green" id="fCheck">Check ✓</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BALLOON GAME -->
+<style>
+.ghd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+.target{display:flex;align-items:center;gap:12px;border-radius:24px;padding:6px 18px 6px 6px;color:#fff;font-size:24px;font-weight:800;transition:background .4s}
+.target .pp{width:74px}
+.hud{display:flex;gap:12px;font-size:26px;font-weight:800;align-items:center}
+.hud span{background:var(--card);border-radius:16px;padding:2px 14px}
+.arena{position:relative;height:min(62vh,560px);border-radius:30px;overflow:hidden;background:linear-gradient(#8fd3ff,#d9f2ff);border:4px solid var(--line);touch-action:none}
+.bal{position:absolute;width:120px;height:150px;border:0;background:none;padding:0;will-change:transform}
+.bal .bb{width:120px;height:130px;border-radius:50% 50% 48% 48%/55% 55% 45% 45%;display:grid;place-items:center;font-family:Andika,sans-serif;font-size:32px;font-weight:700;color:#fff;box-shadow:inset -12px -14px 0 rgba(0,0,0,.12),inset 10px 10px 0 rgba(255,255,255,.25)}
+.bal::after{content:"";position:absolute;left:59px;top:128px;width:2px;height:40px;background:#6b7a90}
+.burst{position:absolute;pointer-events:none;font-family:Andika,sans-serif;font-weight:800;font-size:34px;animation:rise .8s forwards}
+@keyframes rise{to{transform:translateY(-60px);opacity:0}}
+.over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,34,56,.55);z-index:5}
+.over .card{text-align:center;max-width:440px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.door{border:0;border-radius:30px;color:#fff;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.door .pp{width:120px}
+.door:active{transform:translateY(5px)}
+.wcard{margin:0 auto;max-width:520px;background:var(--card);border-radius:28px;padding:18px;text-align:center;font-family:Andika,sans-serif;font-size:clamp(36px,6vw,56px);font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.08);position:relative;overflow:hidden}
+.timer{position:absolute;left:0;bottom:0;height:8px;background:var(--sun)}
+</style>
+<section class="screen" id="balloon">
+  <div class="hd"><h2>Balloon Pop!</h2><p class="ar">فقّع البالونات التي تناسب الصورة فقط</p></div>
+  <div class="ghd"><div class="target" id="bTarget"></div><div class="hud"><span id="bScore">0</span><span id="bLives"></span><span id="bTime">60</span></div></div>
+  <div class="arena" id="arena"></div>
+</section>
+
+<section class="screen" id="sorter">
+  <div class="hd"><h2>Boy or Girl?</h2><p class="ar">لمن هذه الكلمة؟ اضغط بسرعة!</p></div>
+  <div class="ghd" style="justify-content:center"><div class="hud"><span id="sScore">0</span><span id="sStreak"></span><span id="sLeft"></span></div></div>
+  <div class="wcard" id="sCard">Ready?<div class="timer" id="sTimer"></div></div>
+  <div class="doors"><button class="door" style="background:var(--boy)" data-d="boy"><span class="pp" id="dBoy"></span>Boy</button><button class="door" style="background:var(--girl)" data-d="girl"><span class="pp" id="dGirl"></span>Girl</button></div>
+  <p class="nextrow"><button class="btn" id="sStart">Start ▶</button></p>
+</section>
+
+<!-- RESULT -->
+<style>
+.res{text-align:center}.res .big{font-size:clamp(60px,12vw,110px);font-weight:800;line-height:1}
+.res .bigst svg{width:64px;height:64px}
+.rev{text-align:start;margin:16px auto 0;max-width:640px;display:grid;gap:8px}
+.rev div{background:var(--soft);border-radius:16px;padding:8px 14px;font-family:Andika,sans-serif;font-size:22px}
+.rev .ok{color:var(--ok)}
+</style>
+<section class="screen" id="result"><div class="card res" id="resBox"></div></section>
+</main>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('pron_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pron_'+k,JSON.stringify(v))}catch(e){}}};
+const S={stars:store.get('stars',0),mute:store.get('mute',false),name:store.get('name','Ibraheem'),best:store.get('best',{})};
+const STAR='<svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#ffc531" stroke="#e0a200"/></svg>';
+const STAR0='<svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#dfe7f2" stroke="#b8c6d9"/></svg>';
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2f7bff"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#2f7bff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="#ff4f6d"/></svg>';
+
+/* ---------- sound ---------- */
+let AC;
+function ac(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type,v){const a=ac();if(!a||S.mute)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sfx={
+  tap(){tone(660,0,.07,'triangle',.12)},
+  pop(){tone(900,0,.05,'square',.08);tone(1400,.03,.08,'triangle',.1)},
+  good(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.28,'triangle',.16))},
+  bad(){tone(196,0,.28,'sawtooth',.1);tone(147,.14,.32,'sawtooth',.09)},
+  win(){[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.35,'triangle',.16))},
+  tick(){tone(1200,0,.03,'square',.05)}
+};
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Female/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+/* recorded voice (Google AI Studio): audio/NN.mp3 in the order of LINES; device voice is only a fallback */
+const LINES=["He","She","his","her","He's","She's","boy","girl","old",
+"He is a boy.","She is a girl.","His favorite toy is a plane.","Her name is Sara.","He's seven years old.","She's ten years old.","How old is she? She is ten.","What's his name? His name is Ali.","How old is she?","How old is he?",
+"His favorite toy is plane.","She is ten years old.","He is seven years old.","How old is Ali? He's seven.","How old is she? She's ten.","What's his favorite toy?","What's her name?","What's her favorite toy?","What's his name?","How old is Sara? She's eight.","His name is Jawad.","Her favorite toy is a teddy.","He's six years old.","She is nine years old.","His favorite toy is a bike.","his toy","her name","He is seven.","She is ten.",
+"He's a boy.","She's a girl.","His name is Ali.","Hello Ibraheem! Let's learn He and She.","Pop the words for the boy!","Pop the words for the girl!","Now the boy!","Now the girl!","Excellent, Ibraheem!","Very good!","Keep trying!","Good!","Great!","Super!","Great job, Ibraheem!","This is my friend.","How old is Ali?","How old is Sara?","Well done!"];
+const nk=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const AUD={},BUF={};LINES.forEach((t,i)=>AUD[nk(t)]=String(i+1).padStart(2,'0'));
+async function loadAudio(){const a=ac();if(!a)return;for(const id of Object.values(AUD)){if(BUF[id])continue;try{const r=await fetch('audio/'+id+'.mp3');if(!r.ok)continue;const ab=await r.arrayBuffer();BUF[id]=await new Promise((res,rej)=>a.decodeAudioData(ab,res,rej))}catch(e){}}}
+let curSrc=null,sayQ=[];
+function stopSay(){sayQ=[];try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;try{speechSynthesis.cancel()}catch(e){}}
+function playNext(){if(!sayQ.length||S.mute)return;const t=sayQ.shift(),id=AUD[nk(t)],a=ac();
+  if(id&&!BUF[id]&&a&&location.protocol!=='file:'){const my=sayQ;fetch('audio/'+id+'.mp3').then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>a.decodeAudioData(ab,res,rej))).then(bf=>{BUF[id]=bf;if(sayQ===my){sayQ.unshift(t);playNext()}}).catch(()=>{});return}
+  if(id&&BUF[id]&&a){const s=a.createBufferSource();s.buffer=BUF[id];s.connect(a.destination);s.onended=()=>{if(curSrc===s){curSrc=null;playNext()}};curSrc=s;s.start()}
+  else if('speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=.8;u.onend=playNext;speechSynthesis.speak(u)}catch(e){}}}
+function say(t){if(S.mute)return;stopSay();sayQ=Array.isArray(t)?[...t]:[t];playNext()}
+function sayIf(t){if(AUD[nk(t)])say(t)}
+function setMute(){$('#muteBtn').innerHTML=S.mute?'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#9aa7bd"/><path d="m16 9 6 6m0-6-6 6" stroke="#ff5a5f" stroke-width="2.4" stroke-linecap="round"/></svg>':SPK}
+$('#muteBtn').onclick=()=>{S.mute=!S.mute;store.set('mute',S.mute);setMute();if(S.mute&&'speechSynthesis' in window)stopSay();else sfx.tap()};
+setMute();
+document.addEventListener('pointerdown',()=>{ac();loadAudio()},{once:true});
+
+/* ---------- stars & confetti ---------- */
+function addStar(n){S.stars+=n||1;store.set('stars',S.stars);const e=$('#starN');e.textContent=S.stars;const p=e.parentElement;p.classList.remove('bounce');void p.offsetWidth;p.classList.add('bounce')}
+$('#starN').textContent=S.stars;
+const fx=$('#fx'),fc=fx.getContext('2d');let parts=[],fxOn=false;
+function confetti(n,x,y){const d=devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0);const cols=['#ffc531','#2f7bff','#ff4f9a','#1fbf5f','#ff7a59','#b56cff'];x=x??innerWidth/2;y=y??innerHeight/2.5;for(let i=0;i<(n||60);i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,r:4+Math.random()*6,c:cols[i%cols.length],l:70+Math.random()*40,rot:Math.random()*6})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){fc.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l-->0);for(const p of parts){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.rot+=.2;fc.save();fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillStyle=p.c;fc.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);fc.restore()}if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;fc.clearRect(0,0,innerWidth,innerHeight)}}
+
+/* ---------- drawings ---------- */
+function person(k){
+  const girl=k.startsWith('girl'),skin=k==='boy2'?'#e8b48a':'#ffd9b8';
+  const hair={boy:'#6b4320',boy2:'#1f1f1f',girl:'#8a5426',girl2:'#2b1a10'}[k],shirt={boy:'#2f7bff',boy2:'#2ec4b6',girl:'#ff4f9a',girl2:'#b56cff'}[k];
+  let back='',top='',extra='';
+  if(k==='girl'){back=`<circle cx="22" cy="62" r="15" fill="${hair}"/><circle cx="98" cy="62" r="15" fill="${hair}"/>`;extra=`<g fill="#ff4f9a"><path d="M14 40l9 7-9 7zM32 40l-9 7 9 7z"/><path d="M88 40l9 7-9 7zM106 40l-9 7 9 7z"/></g>`}
+  if(k==='girl2'){back=`<path d="M26 52Q18 104 36 108H84Q102 104 94 52Z" fill="${hair}"/>`;extra=`<path d="M32 34Q60 14 88 34" stroke="#ffc531" stroke-width="6" fill="none" stroke-linecap="round"/>`}
+  top=girl?`<path d="M28 54Q28 21 60 21Q92 21 92 54Q84 36 60 37Q38 36 28 54Z" fill="${hair}"/>`:`<path d="M27 52Q27 18 60 18Q93 18 93 52Q88 34 76 35Q68 26 57 35Q42 31 27 52Z" fill="${hair}"/>`;
+  if(k==='boy2')extra=`<path d="M26 40Q30 14 60 14Q90 14 94 40Z" fill="#ff7a59"/><path d="M86 38h22q2 6-6 6H88Z" fill="#ff7a59"/>`;
+  return `<svg viewBox="0 0 120 132" width="100%" aria-hidden="true">${back}<path d="M18 132Q18 96 60 93Q102 96 102 132Z" fill="${shirt}"/><rect x="52" y="78" width="16" height="18" fill="${skin}"/><circle cx="60" cy="56" r="32" fill="${skin}"/>${top}${extra}<ellipse class="eye" cx="48" cy="58" rx="4.2" ry="5" fill="#222"/><ellipse class="eye" cx="72" cy="58" rx="4.2" ry="5" fill="#222"/><circle cx="49.5" cy="56" r="1.4" fill="#fff"/><circle cx="73.5" cy="56" r="1.4" fill="#fff"/><circle cx="41" cy="68" r="5" fill="#ff8fa0" opacity=".55"/><circle cx="79" cy="68" r="5" fill="#ff8fa0" opacity=".55"/><path d="M50 72Q60 82 70 72" stroke="#b33" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`}
+const TOYS={
+  plane:`<svg viewBox="0 0 100 62"><path d="M40 26 56 4h8l-6 22zM40 38l16 22h8l-6-22z" fill="#ffb703"/><path d="M14 26 8 10h8l8 16z" fill="#ffb703"/><path d="M8 32Q10 25 24 25h54q16 1 16 7t-16 7H24Q10 39 8 32z" fill="#ff5d5d"/><circle cx="72" cy="31" r="3" fill="#fff"/><circle cx="62" cy="31" r="3" fill="#fff"/><circle cx="52" cy="31" r="3" fill="#fff"/></svg>`,
+  bike:`<svg viewBox="0 0 100 62"><g fill="none" stroke="#2b2b2b" stroke-width="4"><circle cx="22" cy="42" r="16"/><circle cx="78" cy="42" r="16"/></g><path d="M22 42 40 20h28L78 42M40 20l12 22 16-22M36 14h10M64 20l-4-10h10" stroke="#2f7bff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ball:`<svg viewBox="0 0 100 62"><circle cx="50" cy="31" r="28" fill="#ff4f9a"/><path d="M24 22q26 10 52 0M24 40q26-10 52 0" stroke="#fff" stroke-width="5" fill="none"/><circle cx="40" cy="20" r="5" fill="#fff" opacity=".5"/></svg>`,
+  doll:`<svg viewBox="0 0 100 62"><path d="M50 30 34 60h32z" fill="#b56cff"/><circle cx="50" cy="20" r="14" fill="#ffd9b8"/><path d="M36 20q0-16 14-16t14 16q-6-8-14-8t-14 8z" fill="#ffb703"/><circle cx="45" cy="21" r="2" fill="#222"/><circle cx="55" cy="21" r="2" fill="#222"/></svg>`,
+  car:`<svg viewBox="0 0 100 62"><path d="M8 44V34q0-6 8-8l12-12h34l14 12q16 2 16 10v8z" fill="#1fbf5f"/><path d="M32 18h12v10H24zM50 18h10l10 10H50z" fill="#cdeeff"/><circle cx="28" cy="46" r="9" fill="#2b2b2b"/><circle cx="74" cy="46" r="9" fill="#2b2b2b"/></svg>`,
+  teddy:`<svg viewBox="0 0 100 62"><circle cx="36" cy="12" r="8" fill="#b07040"/><circle cx="64" cy="12" r="8" fill="#b07040"/><ellipse cx="50" cy="50" rx="20" ry="14" fill="#b07040"/><circle cx="50" cy="26" r="17" fill="#c58550"/><ellipse cx="50" cy="31" rx="7" ry="5" fill="#f2d2b0"/><circle cx="44" cy="23" r="2.2" fill="#222"/><circle cx="56" cy="23" r="2.2" fill="#222"/></svg>`
+};
+const icon={
+  learn:'<svg viewBox="0 0 64 64"><path d="M6 14q14-6 26 4v38q-12-10-26-4z" fill="#fff"/><path d="M58 14q-14-6-26 4v38q12-10 26-4z" fill="#ffe9a8"/></svg>',
+  choose:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="26" ry="18" fill="none" stroke="#fff" stroke-width="5"/><text x="32" y="41" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Andika">She</text></svg>',
+  order:'<svg viewBox="0 0 64 64"><rect x="4" y="26" width="16" height="14" rx="4" fill="#fff"/><rect x="24" y="26" width="16" height="14" rx="4" fill="#ffe9a8"/><rect x="44" y="26" width="16" height="14" rx="4" fill="#fff"/><path d="M12 18q20-14 40 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  write:'<svg viewBox="0 0 64 64"><path d="M12 52l4-14 30-30 10 10-30 30z" fill="#ffe9a8"/><path d="M12 52l4-14 10 10z" fill="#fff"/><path d="M40 14l10 10" stroke="#ff7a59" stroke-width="5"/></svg>',
+  friend:'<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="16" fill="#fff"/><circle cx="26" cy="24" r="2.6" fill="#333"/><circle cx="38" cy="24" r="2.6" fill="#333"/><path d="M25 31q7 7 14 0" stroke="#333" stroke-width="3" fill="none"/><path d="M12 60q4-16 20-16t20 16" fill="#ffe9a8"/></svg>',
+  balloon:'<svg viewBox="0 0 64 64"><ellipse cx="24" cy="24" rx="14" ry="17" fill="#fff"/><ellipse cx="42" cy="28" rx="13" ry="16" fill="#ffe9a8"/><path d="M24 41v20M42 44v17" stroke="#fff" stroke-width="2"/></svg>',
+  sort:'<svg viewBox="0 0 64 64"><rect x="4" y="16" width="24" height="40" rx="6" fill="#fff"/><rect x="36" y="16" width="24" height="40" rx="6" fill="#ffe9a8"/><text x="16" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#2f7bff" font-family="Andika">He</text><text x="48" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#ff4f9a" font-family="Andika">She</text></svg>',
+  test:'<svg viewBox="0 0 64 64"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#ffe9a8"/><path d="M18 12H8q0 14 12 14M46 12h10q0 14-12 14" stroke="#fff" stroke-width="4" fill="none"/><path d="M28 36h8v10h8v8H20v-8h8z" fill="#fff"/></svg>'
+};
+
+/* ---------- content ---------- */
+const LEARN=[
+ {w:'He',ar:'هو — للولد',p:'boy',s:'He is a boy.'},
+ {w:'She',ar:'هي — للبنت',p:'girl',s:'She is a girl.'},
+ {w:'his',ar:'ـهُ — شيء يخص الولد',p:'boy',toy:'plane',s:'His favorite toy is a plane.'},
+ {w:'her',ar:'ـها — شيء يخص البنت',p:'girl',toy:'doll',s:'Her name is Sara.'},
+ {w:"He's",ar:"He's = He is",p:'boy2',s:"He's seven years old."},
+ {w:"She's",ar:"She's = She is",p:'girl2',s:"She's ten years old."},
+ {w:'How old?',ar:'كم عمره / كم عمرها؟',p:'girl',s:'How old is she? She is ten.'},
+ {w:"What's?",ar:"What's = What is ما هو؟",p:'boy',toy:'ball',s:"What's his name? His name is Ali."}
+];
+const T_HE='الولد نقول له He ، والبنت نقول لها She',T_HIS='للولد his ، وللبنت her',T_OLD='للسؤال عن العمر نقول How old',T_ST="He's للولد و She's للبنت، ولا ننسى '";
+const PICK=[
+ {ws:1,p:'girl',q:'___ is ten years old.',o:['He','She'],a:'She',tip:T_HE},
+ {ws:1,p:'boy',q:'___ is seven years old.',o:['He','She'],a:'He',tip:T_HE},
+ {ws:1,p:'girl',q:'She is a ___.',o:['boy','girl'],a:'girl',tip:'She = بنت girl'},
+ {ws:1,p:'boy2',label:'Ali',q:'How old is Ali?',o:["She's seven.","He's seven."],a:"He's seven.",tip:'Ali ولد، إذن He\'s'},
+ {ws:1,p:'girl',q:'How old is she?',o:["She's ten.","He's ten."],a:"She's ten.",tip:'she = بنت، إذن She\'s'},
+ {ws:1,p:'boy',toy:'plane',q:"What's ___ favorite toy?",o:['his','he'],a:'his',tip:'لعبته = his toy'},
+ {ws:1,p:'girl',q:"What's ___ name?",o:['she','her'],a:'her',tip:'اسمها = her name'},
+ {ws:1,p:'boy',q:'How ___ is he?',o:['name','old'],a:'old',tip:T_OLD},
+ {p:'boy',q:'He is a ___.',o:['girl','boy'],a:'boy',tip:'He = ولد boy'},
+ {p:'girl',toy:'doll',q:"What's ___ favorite toy?",o:['his','her'],a:'her',tip:T_HIS},
+ {p:'boy',q:"What's ___ name?",o:['his','her'],a:'his',tip:T_HIS},
+ {p:'girl2',label:'Sara',q:'How old is Sara?',o:["He's eight.","She's eight."],a:"She's eight.",tip:'Sara بنت، إذن She\'s'},
+ {p:'boy',q:'___ name is Jawad.',o:['His','Her'],a:'His',tip:T_HIS},
+ {p:'girl',toy:'teddy',q:'___ favorite toy is a teddy.',o:['His','Her'],a:'Her',tip:T_HIS},
+ {p:'boy2',q:'___ six years old.',o:["He's","She's"],a:"He's",tip:T_ST},
+ {p:'girl',q:'How ___ is she?',o:['old','name'],a:'old',tip:T_OLD},
+ {p:'girl2',q:'___ is nine years old.',o:['He','She'],a:'She',tip:T_HE},
+ {p:'boy',toy:'bike',q:'His favorite toy is a ___.',o:['bike','doll'],a:'bike',tip:'انظر إلى الصورة'}
+];
+const SPELL=[
+ {t:'spell',p:'boy',q:'___ seven years old.',a:"He's",x:['S','h'],tip:"He's = H e ' s"},
+ {t:'spell',p:'girl',q:"___ ten years old.",a:"She's",x:['H','z'],tip:"She's = S h e ' s"},
+ {t:'spell',p:'girl',q:"What's ___ name?",a:'her',x:['i','s'],tip:'her = h e r'},
+ {t:'spell',p:'boy',toy:'plane',q:'___ favorite toy is plane.',a:'His',x:['e','r'],tip:'His بحرف كبير في أول الجملة'}
+];
+const ORDER=[
+ {t:'order',tiles:['old','how','she','is','?'],a:['how','old','is','she','?'],ws:1},
+ {t:'order',tiles:['favorite','His','toy','is','plane','.'],a:['His','favorite','toy','is','plane','.'],ws:1},
+ {t:'order',tiles:['is','old','he','how','?'],a:['how','old','is','he','?']},
+ {t:'order',tiles:['name','is','Sara','her','.'],a:['her','name','is','Sara','.']},
+ {t:'order',tiles:['years','he','seven','is','old','.'],a:['he','is','seven','years','old','.']},
+ {t:'order',tiles:['name','her',"what's",'?'],a:["what's",'her','name','?']},
+ {t:'order',tiles:['a','girl','she','is','.'],a:['she','is','a','girl','.']},
+ {t:'order',tiles:['toy',"what's",'favorite','his','?'],a:["what's",'his','favorite','toy','?']}
+];
+const WRITE=['He','She','his','her',"He's","She's",'old','How old is she?','How old is he?','His favorite toy is plane.','Her name is Sara.'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const joinS=w=>w.map((x,i)=>i?x:cap(x)).join(' ').replace(/ ([?.])/g,'$1');
+
+/* ---------- navigation ---------- */
+const TITLES={home:'He & She',learn:'Learn',quiz:'Practice',write:'Write',friend:'My friend',balloon:'Balloon Pop',sorter:'Boy or Girl?',result:'Result'};
+let leaveHook=null;
+function show(id){if(leaveHook){leaveHook();leaveHook=null}$$('.screen').forEach(e=>e.classList.toggle('on',e.id===id));requestAnimationFrame(()=>{try{WP.fit();FP.fit()}catch(e){}});$('#barTitle').textContent=TITLES[id]||'';scrollTo(0,0);if(id==='home')renderHome()}
+$('#homeBtn').onclick=()=>{sfx.tap();show('home')};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sfx.tap();go(g.dataset.go)}});
+function go(k){({learn:()=>show('learn'),choose:()=>startQuiz('choose'),order:()=>startQuiz('order'),write:()=>{show('write');wrPick(WR.text)},friend:()=>{show('friend');FP.resize()},balloon:startBalloon,sorter:()=>{show('sorter');sReset()},test:()=>startQuiz('test')})[k]()}
+
+const LV={learn:[['learn','Meet He & She','تعلّم الكلمات','#2f7bff'],['choose','Circle the answer','اختر الجواب','#ff4f9a'],['order','Make the sentence','رتّب الكلمات','#ff7a59'],['write','Write with pencil','اكتب بالقلم','#1fbf5f'],['friend','Draw your friend','ارسم صديقك','#b56cff']],
+ play:[['balloon','Balloon Pop','فقّع البالونات','#00a6c8'],['sorter','Boy or Girl?','سباق السرعة','#f59e0b']],
+ test:[['test','Big Test','الاختبار — مثل ورقة الامتحان','']]};
+function renderHome(){
+  const card=([k,t,a,c])=>`<button class="lv${k==='test'?' test':''}" data-go="${k}" ${c?`style="background:${c}"`:''}>${icon[k==='test'?'test':k]}<span><b>${t}</b><br><span class="ar">${a}</span></span>${S.best[k]!=null?`<span class="badge">${k==='test'?S.best[k]+'/12':'★ '+S.best[k]}</span>`:''}</button>`;
+  $('#lvLearn').innerHTML=LV.learn.map(card).join('');$('#lvPlay').innerHTML=LV.play.map(card).join('');$('#lvTest').innerHTML=LV.test.map(card).join('');
+}
+$('#hBoy').innerHTML=person('boy')+'<span class="lbl" style="color:var(--boy)">He</span>';
+$('#hGirl').innerHTML=person('girl')+'<span class="lbl" style="color:var(--girl)">She</span>';
+$('#nameIn').value=S.name;
+$('#nameIn').oninput=e=>{S.name=e.target.value.trim()||'friend';store.set('name',S.name)};
+$('#helloBtn').onclick=()=>{say(`Hello ${S.name}! Let's learn He and She.`);confetti(40)};
+$('#hBoy').onclick=()=>{say('He is a boy.');$('#hBoy').classList.add('bounce');setTimeout(()=>$('#hBoy').classList.remove('bounce'),600)};
+$('#hGirl').onclick=()=>{say('She is a girl.');$('#hGirl').classList.add('bounce');setTimeout(()=>$('#hGirl').classList.remove('bounce'),600)};
+renderHome();
+
+/* ---------- learn ---------- */
+$('#rBoy').innerHTML=person('boy');$('#rGirl').innerHTML=person('girl');
+$$('.rule button').forEach(b=>b.onclick=()=>{sfx.tap();say(b.dataset.s)});
+$('#lcards').innerHTML=LEARN.map((c,i)=>`<button class="lc" data-i="${i}"><div class="pp">${person(c.p)}${c.toy?`<div class="toy">${TOYS[c.toy]}</div>`:''}</div><b style="color:${c.p.startsWith('girl')?'var(--girl)':'var(--boy)'}">${esc(c.w)}</b><span class="s">${esc(c.s)}</span><span class="ar">${esc(c.ar)}</span></button>`).join('');
+$$('.lc').forEach(b=>b.onclick=()=>{const c=LEARN[b.dataset.i];sfx.tap();say(c.s);b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce')});
+
+/* ---------- quiz engine ---------- */
+let QZ=null;
+function startQuiz(mode){
+  let items,title,sub;
+  if(mode==='choose'){items=shuf([...shuf(PICK).slice(0,8),...shuf(SPELL).slice(0,2)]);title='Circle the answer';sub='اختر الجواب الصحيح'}
+  else if(mode==='order'){items=[...ORDER.slice(0,2),...shuf(ORDER.slice(2))];title='Make the sentence';sub='اضغط على الكلمات بالترتيب الصحيح'}
+  else{items=[...PICK.filter(q=>q.ws),ORDER[0],ORDER[1],SPELL[0],SPELL[2]];title='Big Test';sub='أجب عن كل الأسئلة — لديك محاولة واحدة لكل سؤال'}
+  QZ={mode,items,i:0,right:0,log:[]};$('#qTitle').textContent=title;$('#qSub').textContent=sub;show('quiz');renderQ();
+}
+function picHTML(q){return `<div class="pic">${person(q.p||'boy')}${q.toy?`<div class="toy">${TOYS[q.toy]}</div>`:''}${q.label?`<b class="tag">${q.label}</b>`:''}</div>`}
+function fullSent(q,ans){return q.q.includes('___')?q.q.replace('___',ans):q.q+' '+ans}
+function renderQ(){
+  const q=QZ.items[QZ.i];$('#qProg').style.width=(QZ.i/QZ.items.length*100)+'%';$('#qTip').textContent='';$('#qNext').innerHTML='';
+  const box=$('#qBox'),test=QZ.mode==='test';let tries=0;
+  const done=(ok,ans)=>{
+    if(ok){sfx.good();confetti(50);if(!test||tries===0)addStar()}
+    QZ.log.push({q,ok:ok&&tries===0,ans});if(ok&&tries===0)QZ.right++;
+    const last=QZ.i===QZ.items.length-1;
+    $('#qNext').innerHTML=`<button class="btn ${last?'pink':'green'}" id="qGo">${last?'Finish':'Next →'}</button>`;
+    $('#qGo').onclick=()=>{sfx.tap();QZ.i++;QZ.i<QZ.items.length?renderQ():finishQuiz()};
+  };
+  const hearBtn=t=>AUD[nk(t)]?`<button class="hear" aria-label="Listen" data-say="${esc(t)}">${SPK}</button>`:'';
+  if(!q.t){
+    const sent=q.q.includes('___')?esc(q.q).replace('___','<span class="blank" id="blank">&nbsp;</span>'):esc(q.q);
+    box.innerHTML=`<div class="q">${picHTML(q)}<div><p class="qins">Tap the correct answer · <span class="ar">اضغط على الجواب الصحيح</span></p><div class="sent">${sent}${hearBtn(q.q)}</div><div class="opts">${shuf(q.o).map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div></div></div>`;
+    $$('#qBox .opt').forEach(b=>b.onclick=()=>{
+      const v=b.textContent,ok=v===q.a;
+      if(ok){b.classList.add('ok');const bl=$('#blank');if(bl){bl.textContent=v;bl.classList.add('fill')}say(fullSent(q,v));$$('#qBox .opt').forEach(x=>x.disabled=true);done(true,v)}
+      else{sfx.bad();b.classList.add('no','shake');b.disabled=true;
+        if(test){tries++;$$('#qBox .opt').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok')});$('#qTip').textContent='الجواب الصحيح: '+q.a;done(false,v)}
+        else{tries++;$('#qTip').textContent=q.tip||'حاول مرة أخرى'}}
+    });
+  } else if(q.t==='order'){
+    box.innerHTML=`<p class="qins">Tap the words in order · <span class="ar">اضغط على الكلمات بالترتيب — أول كلمة تبدأ بحرف كبير</span></p><div class="zone" id="zone"></div><div class="pool" id="pool">${shuf(q.tiles.map((t,i)=>i)).map(i=>`<button class="tile" data-i="${i}">${esc(q.tiles[i])}</button>`).join('')}</div>`;
+    const placed=[];
+    const draw=()=>{$('#zone').innerHTML=placed.map((i,k)=>`<button class="tile in" data-k="${k}">${esc(k===0?cap(q.tiles[i]):q.tiles[i])}</button>`).join('');$$('#zone .tile').forEach(b=>b.onclick=()=>{if(locked)return;sfx.tap();const i=placed.splice(+b.dataset.k,1)[0];$(`#pool [data-i="${i}"]`).classList.remove('used');draw()});};
+    let locked=false;
+    $$('#pool .tile').forEach(b=>b.onclick=()=>{if(locked||b.classList.contains('used'))return;sfx.pop();b.classList.add('used');placed.push(+b.dataset.i);draw();
+      if(placed.length===q.tiles.length){const ok=placed.map(i=>q.tiles[i]).join('|')===q.a.join('|'),s=joinS(q.a);
+        if(ok){locked=true;$('#zone').classList.add('bounce');say(s);done(true,s);
+          if(!test)$('#qNext').insertAdjacentHTML('afterbegin',`<button class="btn ghost" id="qWrite">Write it ✏</button>`),$('#qWrite').onclick=()=>{show('write');wrPick(s)};}
+        else{sfx.bad();$('#zone').classList.add('shake');tries++;
+          if(test){locked=true;$('#qTip').textContent='الترتيب الصحيح: ';$('#qTip').insertAdjacentHTML('beforeend',`<span style="direction:ltr;unicode-bidi:isolate">${esc(s)}</span>`);done(false,joinS(placed.map(i=>q.tiles[i])))}
+          else{$('#qTip').textContent='ليس هذا الترتيب، حاول مرة أخرى — ابدأ بـ '+cap(q.a[0]);setTimeout(()=>{$('#zone').classList.remove('shake');placed.length=0;$$('#pool .tile').forEach(t=>t.classList.remove('used'));draw()},700)}}}
+    });draw();
+  } else {
+    const letters=shuf([...q.a.split(''),...q.x]);
+    box.innerHTML=`<div class="q">${picHTML(q)}<div><p class="qins">Spell the missing word · <span class="ar">كوّن الكلمة الناقصة من الحروف</span></p><div class="sent">${esc(q.q).replace('___','<span class="blank" id="blank">&nbsp;</span>')}</div><div class="pool" id="pool" style="justify-content:flex-start;margin-top:10px">${letters.map((l,i)=>`<button class="tile" data-i="${i}" style="min-width:70px">${esc(l)}</button>`).join('')}<button class="tile" id="bk" style="background:#ffe3e3;box-shadow:0 5px 0 #f3a3a5">⌫</button></div></div></div>`;
+    let built=[],locked=false;const bl=$('#blank');
+    const draw=()=>{bl.textContent=built.map(i=>letters[i]).join('')||' '};
+    $('#bk').onclick=()=>{if(locked||!built.length)return;sfx.tap();const i=built.pop();$(`#pool [data-i="${i}"]`).classList.remove('used');draw()};
+    $$('#pool .tile[data-i]').forEach(b=>b.onclick=()=>{if(locked||b.classList.contains('used'))return;sfx.pop();b.classList.add('used');built.push(+b.dataset.i);draw();
+      if(built.length===q.a.length){const v=built.map(i=>letters[i]).join('');
+        if(v===q.a){locked=true;bl.classList.add('fill');say(fullSent(q,v));done(true,v)}
+        else{sfx.bad();bl.classList.add('shake');tries++;
+          if(test){locked=true;$('#qTip').textContent='الجواب الصحيح: '+q.a;done(false,v)}
+          else{$('#qTip').textContent=q.tip;setTimeout(()=>{bl.classList.remove('shake');built=[];$$('#pool .tile').forEach(t=>t.classList.remove('used'));draw()},700)}}}
+    });
+  }
+  $$('#qBox .hear').forEach(b=>b.onclick=()=>say(b.dataset.say));
+}
+function finishQuiz(){
+  const n=QZ.items.length,r=QZ.right,pct=r/n,st=pct>=.9?3:pct>=.7?2:pct>0?1:0,key=QZ.mode;
+  if(key==='test'){if(S.best.test==null||r>S.best.test)S.best.test=r}else{S.best[key]=Math.max(S.best[key]||0,st)}store.set('best',S.best);
+  const msg=st===3?['Excellent!','ممتاز! أنت جاهز للامتحان']:st===2?['Very good!','جيد جدًا! تدرّب قليلًا بعد']:['Keep trying!','لا بأس، نتدرّب مرة أخرى'];
+  const wrong=QZ.log.filter(x=>!x.ok);
+  const ansOf=q=>q.t==='order'?joinS(q.a):fullSent(q,q.a);
+  $('#resBox').innerHTML=`<div class="bigst">${[0,1,2].map(i=>i<st?STAR:STAR0).join('')}</div><div class="big">${r}/${n}</div><h2 style="margin:4px 0 0;font-size:40px">${msg[0]} ${esc(S.name)}</h2><p class="ar" style="font-size:22px;margin:0">${msg[1]}</p>${wrong.length?`<p class="ar" style="margin:16px 0 0;color:var(--mut)">راجع هذه الإجابات الصحيحة:</p><div class="rev">${wrong.map(x=>`<div><span class="ok">✓ ${esc(ansOf(x.q))}</span></div>`).join('')}</div>`:''}<div class="nextrow"><button class="btn green" id="again">Try again</button><button class="btn ghost" data-go="${key==='test'?'learn':'test'}">${key==='test'?'Review lesson':'Go to the test'}</button></div>`;
+  show('result');$('#again').onclick=()=>startQuiz(key);
+  if(st>=2){sfx.win();confetti(160);setTimeout(()=>confetti(120,innerWidth*.2,innerHeight*.3),400);setTimeout(()=>confetti(120,innerWidth*.8,innerHeight*.3),800)}else sfx.bad();
+  say(st===3?`Excellent, ${S.name}!`:msg[0]);
+}
+
+/* ---------- drawing pad ---------- */
+function Pad(cv,bg){
+  const P={cv,strokes:[],color:'#2f7bff',width:8,bg},ctx=cv.getContext('2d');let id=null,cur=null,lastPen=0;
+  P.resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const d=devicePixelRatio||1;
+    if(P.W&&P.H&&(Math.abs(w-P.W)>.5||Math.abs(h-P.H)>.5)){const kx=w/P.W,ky=h/P.H;P.strokes.forEach(s=>{s.p=s.p.map(q=>[q[0]*kx,q[1]*ky])})}
+    cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);P.W=w;P.H=h;P.draw()};
+  P.fit=()=>{if(!P.W||Math.abs(cv.clientWidth-P.W)>.5||Math.abs(cv.clientHeight-P.H)>.5)P.resize()};
+  const seg=(s)=>{ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();s.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]+.1);ctx.stroke()};
+  P.draw=()=>{if(!P.W)return;ctx.clearRect(0,0,P.W,P.H);P.bg&&P.bg(ctx,P);P.strokes.forEach(seg)};
+  const pt=e=>{const r=cv.getBoundingClientRect(),sx=r.width?P.W/r.width:1,sy=r.height?P.H/r.height:1;return[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy]};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')lastPen=Date.now();else if(e.pointerType==='touch'&&Date.now()-lastPen<1500)return;if(id!==null)return;P.fit();id=e.pointerId;try{cv.setPointerCapture(id)}catch(_){}cur={c:P.color,w:P.width,p:[pt(e)]};P.strokes.push(cur);seg(cur);e.preventDefault()});
+  cv.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(e.pointerType==='pen')lastPen=Date.now();const es=e.getCoalescedEvents?e.getCoalescedEvents():[e];const a=cur.p[cur.p.length-1];for(const x of es.length?es:[e])cur.p.push(pt(x));ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);for(let i=cur.p.length-(es.length||1);i<cur.p.length;i++)ctx.lineTo(cur.p[i][0],cur.p[i][1]);ctx.stroke();e.preventDefault()});
+  const up=e=>{if(e.pointerId===id){id=null;P.onend&&P.onend()}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  ['touchstart','touchmove'].forEach(t=>cv.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+  P.undo=()=>{P.strokes.pop();P.draw()};P.clear=()=>{P.strokes=[];P.draw()};
+  P.ro=new ResizeObserver(()=>P.fit());P.ro.observe(cv);addEventListener('resize',()=>P.fit());addEventListener('orientationchange',()=>setTimeout(P.fit,300));
+  return P;
+}
+const COLORS=['#2f7bff','#ff4f9a','#1fbf5f','#ff7a59','#b56cff','#1d2b4a'];
+function dots(el,P,extra){el.innerHTML=[...COLORS,...(extra||[])].map((c,i)=>`<button class="dot${i?'':' on'}" style="background:${c}" data-c="${c}" aria-label="color"></button>`).join('');el.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{sfx.tap();el.querySelectorAll('.dot').forEach(x=>x.classList.remove('on'));d.classList.add('on');P.color=d.dataset.c})}
+
+/* ---------- write ---------- */
+const WR={text:'He',mode:'trace',reveal:false};
+const GF=fs=>`400 ${fs}px Andika, "Comic Sans MS", sans-serif`;
+function writeBg(c,P){
+  const W=P.W,H=P.H,t=WR.text;c.font=GF(100);const w100=c.measureText(t).width;
+  const fs=WR.fs=Math.min(H*.52,(W-60)/w100*100),base=WR.base=H*.68,tw=w100*fs/100;WR.x0=(W-tw)/2;
+  const asc=fs*.72,xh=fs*.5;
+  c.lineWidth=2;c.strokeStyle='#9cc0f5';c.setLineDash([]);
+  [[base-asc,'#9cc0f5'],[base,'#ff8fa0'],[base+fs*.24,'#9cc0f5']].forEach(([y,col])=>{c.strokeStyle=col;c.beginPath();c.moveTo(12,y);c.lineTo(W-12,y);c.stroke()});
+  c.setLineDash([8,8]);c.strokeStyle='#c9dcf5';c.beginPath();c.moveTo(12,base-xh);c.lineTo(W-12,base-xh);c.stroke();c.setLineDash([]);
+  if(WR.mode==='trace'||WR.reveal){c.font=GF(fs);c.fillStyle=WR.reveal?'rgba(31,191,95,.28)':'rgba(47,123,255,.14)';c.fillText(t,WR.x0,base);c.setLineDash([5,7]);c.lineWidth=2.5;c.strokeStyle=WR.reveal?'rgba(31,191,95,.8)':'rgba(47,123,255,.55)';c.strokeText(t,WR.x0,base);c.setLineDash([])}
+  P.width=Math.max(5,fs*.085);
+}
+const WP=Pad($('#wCv'),writeBg);dots($('#wDots'),WP);
+$('#wChips').innerHTML=WRITE.map(w=>`<button class="chip">${esc(w)}</button>`).join('');
+function wrPick(t){WR.text=t;WR.reveal=false;if(!WRITE.includes(t)){WRITE.push(t);$('#wChips').insertAdjacentHTML('beforeend',`<button class="chip">${esc(t)}</button>`);bindChips()}$$('#wChips .chip').forEach(c=>c.classList.toggle('on',c.textContent===t));$('#wRes').innerHTML='';WP.strokes=[];WP.resize();say(t)}
+function bindChips(){$$('#wChips .chip').forEach(c=>c.onclick=()=>{sfx.tap();wrPick(c.textContent)})}bindChips();
+$$('.seg button').forEach(b=>b.onclick=()=>{sfx.tap();$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));WR.mode=b.dataset.m;WR.reveal=false;WP.clear();$('#wRes').innerHTML=WR.mode==='alone'?'<span class="ar" style="font-size:20px;color:var(--mut)">اكتب الكلمة وحدك على السطر</span>':''});
+$('#wHear').onclick=()=>say(WR.text);$('#wUndo').onclick=()=>{sfx.tap();WP.undo()};$('#wClear').onclick=()=>{sfx.tap();WR.reveal=false;WP.clear();$('#wRes').innerHTML=''};
+function scoreWrite(){
+  const P=WP;if(!P.strokes.length)return null;
+  const k=.5,W=Math.ceil(P.W*k),H=Math.ceil(P.H*k),fs=WR.fs;
+  const mk=()=>{const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d',{willReadFrequently:true});c.scale(k,k);c.font=GF(fs);c.lineCap=c.lineJoin='round';return c};
+  const g=mk();g.fillText(WR.text,WR.x0,WR.base);
+  const d=mk();d.lineWidth=fs*.24;d.fillText(WR.text,WR.x0,WR.base);d.strokeText(WR.text,WR.x0,WR.base);
+  const m=g.measureText(WR.text),gb=[WR.x0+(-m.actualBoundingBoxLeft||0),WR.base-m.actualBoundingBoxAscent,WR.x0+m.actualBoundingBoxRight,WR.base+m.actualBoundingBoxDescent];
+  let strokes=P.strokes.map(s=>s.p);
+  if(WR.mode==='alone'){let a=[1e9,1e9,-1e9,-1e9];strokes.flat().forEach(([x,y])=>{a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)]});
+    const sx=(gb[2]-gb[0])/Math.max(20,a[2]-a[0]),sy=(gb[3]-gb[1])/Math.max(20,a[3]-a[1]);strokes=strokes.map(p=>p.map(([x,y])=>[gb[0]+(x-a[0])*sx,gb[1]+(y-a[1])*sy]))}
+  const ink=(w)=>{const c=mk();c.lineWidth=w;strokes.forEach(p=>{c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(p.length===1)c.lineTo(p[0][0]+.1,p[0][1]);c.stroke()});return c};
+  const th=ink(fs*.2),tn=ink(4);
+  const A=c=>c.getImageData(0,0,W,H).data;const G=A(g),D=A(d),TH=A(th),TN=A(tn);
+  let gN=0,cov=0,tN=0,pr=0;for(let i=3;i<G.length;i+=4){if(G[i]>60){gN++;if(TH[i]>60)cov++}if(TN[i]>60){tN++;if(D[i]>60)pr++}}
+  return{cov:cov/Math.max(1,gN),prec:pr/Math.max(1,tN)};
+}
+$('#wCheck').onclick=()=>{
+  const r=scoreWrite();if(!r){$('#wRes').innerHTML='<span class="ar">اكتب أولًا ثم اضغط Check</span>';return}
+  const alone=WR.mode==='alone',ok=r.cov>=(alone?.45:.55)&&r.prec>=(alone?.5:.6);
+  if(ok){const st=r.cov>.78&&r.prec>.8?3:r.cov>.62?2:1;sfx.good();confetti(80);addStar(st);say([['Good!','Great!','Super!'][st-1],WR.text]);
+    $('#wRes').innerHTML=`<div class="bigst">${[0,1,2].map(i=>i<st?STAR:STAR0).join('')}</div><span class="ar">${alone?'رائع! كتبتها وحدك':'أحسنت! جرّب الآن وضع "وحدي"'}</span>`;
+    if(alone){WR.reveal=true;WP.draw()}}
+  else{sfx.bad();$('#wCv').parentElement.classList.add('shake');setTimeout(()=>$('#wCv').parentElement.classList.remove('shake'),500);WR.reveal=true;WP.draw();
+    $('#wRes').innerHTML='<span class="ar">قريب! انظر إلى الكلمة الخضراء وحاول مرة أخرى</span>';setTimeout(()=>{WR.reveal=false;WP.draw()},2200)}
+};
+
+/* ---------- friend ---------- */
+const FP=Pad($('#fCv'),(c,P)=>{c.fillStyle='#fff';c.fillRect(0,0,P.W,P.H)});FP.width=7;dots($('#fDots'),FP,['#ffd9b8','#6b4320']);
+$('#fUndo').onclick=()=>FP.undo();$('#fClear').onclick=()=>FP.clear();
+$('#fAge').innerHTML=[5,6,7,8,9,10].map(n=>`<button>${n}</button>`).join('');
+$('#fToy').innerHTML=Object.keys(TOYS).map(t=>`<button data-t="${t}" aria-label="${t}">${TOYS[t]}<span style="font-size:18px">${t}</span></button>`).join('');
+const F={};
+['fG','f1','f2','fAge','fToy'].forEach(id=>$('#'+id).querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx.tap();$('#'+id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F[id]=b.dataset.g||b.dataset.t||b.textContent;if(id!=='fToy'&&id!=='fAge')say(F[id])}));
+$('#f3').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx.tap();$('#f3').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F.f3=b.textContent;say(b.textContent)});
+$('#fCheck').onclick=()=>{
+  const tip=$('#fTip'),g=F.fG,nm=$('#fName').value.trim();
+  if(!g){tip.textContent='اختر أولًا: boy أو girl';sfx.bad();return}
+  if(!F.f1||!F.f2||!F.f3||!F.fAge||!F.fToy||!nm){tip.textContent='أكمل كل الفراغات';sfx.bad();return}
+  const want=g==='boy'?['His',"He's",'His']:['Her',"She's",'Her'],got=[F.f1,F.f2,F.f3];
+  const bad=got.map((v,i)=>v!==want[i]?i+1:0).filter(Boolean);
+  if(bad.length){sfx.bad();tip.textContent=`انتبه في الجملة ${bad.join(' و ')}: صديقك ${g==='boy'?'ولد → His / He\'s':'بنت → Her / She\'s'}`;$('#fCheck').classList.add('shake');setTimeout(()=>$('#fCheck').classList.remove('shake'),500);return}
+  tip.textContent='';sfx.win();confetti(140);addStar(3);S.best.friend=3;store.set('best',S.best);
+  say(['Well done!','This is my friend.']);
+};
+
+/* ---------- balloon game ---------- */
+const BW={boy:['He','his',"He's",'boy'],girl:['She','her',"She's",'girl']},BCOL=['#ff5d5d','#ffb703','#1fbf5f','#2f7bff','#b56cff','#ff4f9a','#00a6c8'];
+let BG=null;
+function startBalloon(){show('balloon');
+  const ar=$('#arena');ar.innerHTML=`<div class="over"><div class="card"><h2 style="margin:0">Balloon Pop!</h2><p class="ar" style="margin:6px 0 14px">فقّع فقط البالونات التي تناسب الصورة في الأعلى. الصورة تتغيّر كل قليل!</p><button class="btn green" id="bGo">Play ▶</button></div></div>`;
+  setTarget('boy');$('#bScore').textContent='0';$('#bLives').innerHTML=HEART.repeat(3);$('#bTime').textContent='60';
+  $('#bGo').onclick=()=>{sfx.tap();runBalloon()};
+}
+function setTarget(g){const t=$('#bTarget');t.style.background=g==='boy'?'var(--boy)':'var(--girl)';t.innerHTML=`<span class="pp">${person(g)}</span><span>Pop the words for the <u>${g}</u>!<br><span class="ar" style="font-size:18px">${g==='boy'?'كلمات الولد':'كلمات البنت'}</span></span>`;if(BG)BG.target=g}
+function runBalloon(){
+  const ar=$('#arena');ar.innerHTML='';
+  BG={target:Math.random()<.5?'boy':'girl',score:0,lives:3,time:60,list:[],last:0,spawn:0,run:true,t0:performance.now()};setTarget(BG.target);say(`Pop the words for the ${BG.target}!`);
+  let prev=performance.now();
+  const clock=setInterval(()=>{if(!BG||!BG.run)return;BG.time--;$('#bTime').textContent=BG.time;if(BG.time<=5)sfx.tick();if(BG.time%15===0&&BG.time>0){setTarget(BG.target==='boy'?'girl':'boy');sfx.win();say(`Now the ${BG.target}!`)}if(BG.time<=0)endBalloon()},1000);
+  leaveHook=()=>{if(BG)BG.run=false;clearInterval(clock)};
+  const loop=now=>{if(!BG||!BG.run)return;const dt=Math.min(50,now-prev);prev=now;const H=ar.clientHeight,W=ar.clientWidth;
+    BG.spawn-=dt;if(BG.spawn<=0){BG.spawn=Math.max(520,1050-(60-BG.time)*8);
+      const good=Math.random()<.55,g=good?BG.target:(BG.target==='boy'?'girl':'boy'),w=BW[g][Math.random()*4|0];
+      const b=document.createElement('button');b.className='bal';b.innerHTML=`<div class="bb" style="background:${BCOL[Math.random()*BCOL.length|0]}">${esc(w)}</div>`;
+      const o={el:b,x:10+Math.random()*Math.max(1,W-140),y:H+10,v:(.06+Math.random()*.04)*(1+(60-BG.time)/80),g,w,sw:Math.random()*6};ar.appendChild(b);BG.list.push(o);
+      b.addEventListener('pointerdown',e=>{e.preventDefault();popB(o,e)})}
+    BG.list.forEach(o=>{o.y-=o.v*dt;o.sw+=dt*.003;o.el.style.transform=`translate(${o.x+Math.sin(o.sw)*10}px,${o.y}px)`;if(o.y<-170){o.el.remove();o.dead=true}});
+    BG.list=BG.list.filter(o=>!o.dead);requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+}
+function popB(o,e){if(o.dead||!BG.run)return;o.dead=true;o.el.remove();const ar=$('#arena'),r=ar.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,ok=o.g===BG.target;
+  const f=document.createElement('div');f.className='burst';f.style.left=x-30+'px';f.style.top=y-30+'px';f.style.color=ok?'#1fbf5f':'#ff3b3b';f.textContent=ok?'+1':'✗';ar.appendChild(f);setTimeout(()=>f.remove(),800);
+  if(ok){sfx.pop();BG.score++;$('#bScore').textContent=BG.score;say(o.w);confetti(18,e.clientX,e.clientY)}
+  else{sfx.bad();BG.lives--;$('#bLives').innerHTML=HEART.repeat(Math.max(0,BG.lives));ar.classList.add('shake');setTimeout(()=>ar.classList.remove('shake'),450);if(BG.lives<=0)endBalloon()}}
+function endBalloon(){if(!BG||!BG.run)return;BG.run=false;if(leaveHook){leaveHook();leaveHook=null}const s=BG.score;S.best.balloon=Math.max(S.best.balloon||0,s);store.set('best',S.best);addStar(Math.min(5,Math.ceil(s/5)));
+  sfx.win();confetti(120);say(`Great job, ${S.name}!`);
+  $('#arena').insertAdjacentHTML('beforeend',`<div class="over"><div class="card"><div class="big" style="font-size:72px;font-weight:800;line-height:1">${s}</div><h2 style="margin:0">Great job!</h2><p class="ar" style="margin:4px 0 14px">أفضل نتيجة: ${S.best.balloon}</p><div class="nextrow"><button class="btn green" id="bAgain">Play again</button><button class="btn ghost" data-go="test">Big Test</button></div></div></div>`);
+  $('#bAgain').onclick=()=>{sfx.tap();runBalloon()}}
+
+/* ---------- sorter game ---------- */
+$('#dBoy').innerHTML=person('boy');$('#dGirl').innerHTML=person('girl');
+const SW=[['He','boy'],['She','girl'],['his','boy'],['her','girl'],["He's",'boy'],["She's",'girl'],['his toy','boy'],['her name','girl'],['He is seven.','boy'],['She is ten.','girl'],["He's a boy.",'boy'],["She's a girl.",'girl'],['His name is Ali.','boy'],['Her name is Sara.','girl']];
+let SG=null;
+function sReset(){if(SG&&SG.tm)clearInterval(SG.tm);SG=null;$('#sCard').innerHTML='Ready?<div class="timer" id="sTimer"></div>';$('#sScore').textContent='0';$('#sStreak').textContent='×0';$('#sLeft').textContent='12 left';$('#sStart').style.display=''}
+$('#sStart').onclick=()=>{sfx.tap();$('#sStart').style.display='none';SG={deck:shuf(SW).slice(0,12),i:0,score:0,streak:0,limit:4000};leaveHook=()=>{if(SG&&SG.tm)clearInterval(SG.tm)};sNext()};
+function sNext(){if(SG.i>=SG.deck.length)return sEnd();const [w]=SG.deck[SG.i];$('#sCard').innerHTML=`${esc(w)}<div class="timer" id="sTimer"></div>`;$('#sCard').classList.remove('bounce');void $('#sCard').offsetWidth;$('#sCard').classList.add('bounce');$('#sLeft').textContent=(SG.deck.length-SG.i)+' left';say(w);
+  SG.t=SG.limit;clearInterval(SG.tm);SG.tm=setInterval(()=>{SG.t-=50;const el=$('#sTimer');if(el)el.style.width=(SG.t/SG.limit*100)+'%';if(SG.t<=0){clearInterval(SG.tm);sAns(null)}},50)}
+function sAns(g){if(!SG||SG.lock)return;clearInterval(SG.tm);SG.lock=true;const [,a]=SG.deck[SG.i],ok=g===a;
+  if(ok){SG.streak++;SG.score+=1+(SG.streak>=3?1:0);sfx.good();confetti(30)}else{SG.streak=0;sfx.bad();$('#sCard').classList.add('shake')}
+  $('#sScore').textContent=SG.score;$('#sStreak').textContent='×'+SG.streak;
+  $('#sCard').insertAdjacentHTML('beforeend',`<div class="ar" style="font-size:22px;color:${ok?'var(--ok)':'var(--bad)'}">${ok?'صح!':(a==='boy'?'هذه للولد':'هذه للبنت')}</div>`);
+  setTimeout(()=>{$('#sCard').classList.remove('shake');SG.lock=false;SG.i++;SG.limit=Math.max(2200,SG.limit-150);sNext()},ok?650:1300)}
+$$('.door').forEach(d=>d.onclick=()=>{if(SG&&SG.deck)sAns(d.dataset.d)});
+function sEnd(){const s=SG.score;S.best.sorter=Math.max(S.best.sorter||0,s);store.set('best',S.best);addStar(Math.min(5,Math.ceil(s/4)));sfx.win();confetti(150);say('Super!');
+  $('#sCard').innerHTML=`<div style="font-size:72px;line-height:1">${s}</div><div style="font-size:30px">points!</div><div class="ar" style="font-size:20px">أفضل نتيجة: ${S.best.sorter}</div>`;$('#sStart').textContent='Play again ▶';$('#sStart').style.display='';SG.deck=null}
+
+document.fonts&&document.fonts.ready.then(()=>{WP.resize()});
+}
+</script>
+</body>
+</html>
